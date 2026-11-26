@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DialDrop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><h1>DialDrop</h1><button id="leave" class="ghost" hidden>Unpair</button></header>
+
+  <section id="home">
+    <p>Which device is this?</p>
+    <button data-role="laptop" class="big">💻 Laptop<small>Add numbers</small></button>
+    <button data-role="phone" class="big">📱 Phone<small>Tap and call</small></button>
+  </section>
+
+  <section id="join" hidden>
+    <p>Enter the pairing code shown on your laptop, or scan its QR with your camera.</p>
+    <form id="joinForm">
+      <input id="codeInput" placeholder="mango-tiger-river-4821" autocapitalize="none" autocomplete="off" spellcheck="false" required>
+      <button>Pair</button>
+    </form>
+    <p id="joinError" class="error"></p>
+    <button id="back" class="ghost">Back</button>
+  </section>
+
+  <section id="room" hidden>
+    <div id="status" role="status"></div>
+    <div id="pair">
+      <span>Pairing code</span><strong id="code"></strong>
+      <div id="qr"></div>
+      <button id="copy" class="ghost">Copy phone link</button>
+    </div>
+    <div id="entry">
+      <form id="addForm">
+        <input id="number" type="tel" placeholder="Phone number" required>
+        <input id="name" placeholder="Owner name">
+        <button>Send</button>
+      </form>
+      <details>
+        <summary>Paste many</summary>
+        <textarea id="bulk" rows="5" placeholder="One per line: number, name"></textarea>
+        <button id="bulkAdd">Send all</button>
+      </details>
+      <p id="addError" class="error"></p>
+    </div>
+    <ul id="list"></ul>
+    <p id="empty">No numbers yet.</p>
+    <button id="clear" class="ghost">Clear all</button>
+  </section>
+</main>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
